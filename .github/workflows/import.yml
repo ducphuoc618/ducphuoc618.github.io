@@ -1,0 +1,86 @@
+name: Import verified portfolio
+on:
+  push:
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy verified public files once
+        shell: bash
+        run: |
+          set -eu
+          test ! -f index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          import urllib.request, concurrent.futures
+          base = 'https://phuoc-freelancer.wittytrillium1.chatgpt.site/'
+          files = {
+              '404.html': 'aac4bf8cfd237c97e08b5bdb1e65d1cd623a6b424a96e7602c3db5ad341b3629',
+              'agency.css': '456c21fefabffe673276a0d9cc6d21072229d583959147fcf56759178bee5c14',
+              'agency.js': 'ceeb5aa3bfacc9aa9f36f693bcc78335c309c7b8bdb5bef00f49b5950c84833b',
+              'dich-vu/ke-hoach-marketing/index.html': '883cd73f8433cb32a8adfed92b1c87ebe61e7df0b5819615bb57031e6f0ce430',
+              'dich-vu/noi-dung-thuong-hieu/index.html': 'aa586bb6eae1373770e70a1c1a9d7d281b43161631e897f00cdd4874462af2d0',
+              'dich-vu/quang-cao-meta-google-tiktok/index.html': '57fb7febedad0b08e13301f3d16859d9cbcfe4940aee8549900a0f9784a6d44c',
+              'dich-vu/van-hanh-shopee/index.html': '1a4ed202d099d777555d794f5da8520551f0ff6a0c161a8bb043d04c52f6e19b',
+              'du-an/ban-hang-shopee/index.html': 'df9bf0584f38fa4dcef446a5291d49079bb7a65a18b4c00288bdfea86942db1d',
+              'du-an/index.html': '06a91d55b5cf36a6e149319cb90d4b03336d8a218c1a338027e28f2e0bc300a6',
+              'du-an/meta-ads-sushi-way/index.html': '7aa83490d8e30da72cd8049a69ee15ed1e82e656cef6cfe54259d0de2f151e7a',
+              'du-an/truyen-thong-thuong-hieu/index.html': 'ae276c02f804a2862f33fddd3278de1a5b2d7ba706e4df864bc5c4a7eb16ae45',
+              'fonts/BarlowCondensed_700Bold.woff': '644524fa1a3f84482136363a66e7a3c37578ec96ca5ab6e4bbf9b97c06a51d11',
+              'fonts/Inter_700Bold.woff': '5551aad8f8a9417ac3b329fee125a15e5b272d4d047510b7f569cba0d5f2a0f4',
+              'fonts/Manrope_400Regular.woff': 'aecdc42d8d68e2808e589ae0a11b27940b7b120e19226b79f10e6c8ddc765de8',
+              'fonts/Manrope_700Bold.woff': '8e81106f2aeff18b1b933d890ce51ad1e2eaad55232e66d70d0a8428cb7f28a6',
+              'fonts/barlow-condensed-OFL.txt': '186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f',
+              'fonts/inter-OFL.txt': '5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57',
+              'fonts/manrope-OFL.txt': '58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b',
+              'giai-phap/marketing-ban-le/index.html': 'f30a28398e3b4b57a3a1236aa343559b738560009cf52a4809b6c5849b94be7d',
+              'giai-phap/marketing-dich-vu/index.html': '10908bba43816d1f000c07748d0be738d3b8509dd1be206672d33695e2822e57',
+              'giai-phap/marketing-fnb/index.html': 'e7b47213362a6c44b36de14aeb1b74e92714259327281e2186ef1f330110beeb',
+              'ho-so-nang-luc-phuoc-freelancer.pdf': '7ed665620a7986c8fc9652a1e245240aa503a5c52a9e138fae7878edec7d85fe',
+              'images/chan-dung.webp': '3fecd0f4ee1e6f7d14c12e566feb5141fe78dc8d56d8cb47036918ac74aea5a6',
+              'images/cong-viec.webp': '7515be49d0f7b930673def28425fefc4bf295b0a1865d1516a4152f78a9460cf',
+              'images/doc-sach.webp': '42c729bc1a073ab104e2d983a7e617fa5dd125b9b0dd60fec55f521b2ce97fb5',
+              'images/phuoc-bia.webp': '38d77285006daca3c34c4f8e7a21477143785d28173d905a5a0e7cfddd03d39a',
+              'images/phuoc.webp': '6daed4eb956c0518e7e3a924b56714bf02c84a29db18f8a7a263cdebf33d5ef7',
+              'images/projects.webp': 'c581158b28bffd77c64c7c2baed79257020ba00926692f5c7695044a70989682',
+              'images/su-kien.webp': '8d3b20e3296db87e4e7cd51da4013ff2b7f34da949287135cdba8617a78e56e7',
+              'images/sushiway.webp': 'be4ff817b3e1a7cd89fdbb66b2923d9ba36eb9e910fdcf5b2fa9e5e0558ca206',
+              'index.html': '132cd7e40c8f358cefdd710a6eda798ec8caf29be5b24bd2119fed5e45903d6a',
+              'mark.svg': 'e60e27c3d545e48325b867124606b6b3a2f02e922f2de304f5e5d46d8b9ac63f',
+              'robots.txt': 'a2a6bad8350ba105cddafce71f15d3ad23b23eb87808b7d1b8aaa4086f474bd6',
+              'site.css': 'f0396ed44f2e80695cb7f79f5467ec2732fe210d9065c3384ba755796dfb2eb9',
+              'sitemap.xml': 'ee1b85d461cb094e97ae8d41bc67f80d35023841ade0ea063d85a1190984ad1f',
+              'tai-nguyen/tinh-ngan-sach-quang-cao/index.html': 'cefb0b1b3c94a51839569add1764ce2a33a923221a5ef01236656c0628e63b27',
+          }
+          def copy(name):
+              url = base + name.removesuffix('index.html')
+              for remote in dict.fromkeys([url,base+name]):
+                  try:
+                      with urllib.request.urlopen(remote,timeout=30) as res:
+                          data = res.read()
+                      if sha256(data).hexdigest() == files[name]:
+                          path = Path(name)
+                          path.parent.mkdir(parents=True,exist_ok=True)
+                          path.write_bytes(data)
+                          print('Verified', name)
+                          return
+                      print('Unexpected file', name)
+                  except Exception as e:
+                      print(name, str(e))
+              raise ValueError(name)
+          with concurrent.futures.ThreadPoolExecutor(4) as pool:
+              list(pool.map(copy,files))
+          PY
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m 'Publish verified Phước Freelancer portfolio'
+          git push origin HEAD:main
