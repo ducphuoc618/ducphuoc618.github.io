@@ -138,7 +138,7 @@ if($('.sectors')){
         $('#'+b.getAttribute('aria-controls')).hidden=b!==button
       })
     }
-    choose(buttons[0])
+    if(buttons.length) choose(buttons[0])
     buttons.forEach(b=>{
       b.addEventListener('click',()=>choose(b))
       b.addEventListener('keydown',e=>{
@@ -176,3 +176,5 @@ if($('#calculator')){
   form.addEventListener('reset',()=>requestAnimationFrame(calculate))
   calculate()
 }
+
+const rail=document.querySelector('.industry-rail');if(rail){document.querySelectorAll('[data-rail]').forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:Number(b.dataset.rail)*(rail.firstElementChild.offsetWidth+20),behavior:'smooth'})));}
