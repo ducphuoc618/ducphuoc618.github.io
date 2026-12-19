@@ -18,6 +18,18 @@
   if (!form) return;
   const byId = id => document.getElementById(id);
   const industry = byId('fb-industry'), target = byId('fb-target'), rate = byId('fb-rate'), cost = byId('fb-cost');
+  const group = byId('fb-group');
+  // Retain the full catalogue before narrowing the native model dropdown.
+  const catalogue = new Map(Array.from(industry.querySelectorAll('optgroup'), optgroup => [
+    optgroup.dataset.group, Array.from(optgroup.querySelectorAll('option'), option => option.cloneNode(true))
+  ]));
+  const custom = industry.querySelector('option[value="custom"]').cloneNode(true);
+  function selectModels(preferred = '') {
+    const options = catalogue.get(group.value) || catalogue.values().next().value;
+    const visible = options.some(option => option.value === 'custom') ? options : [...options, custom];
+    industry.replaceChildren(...visible.map(option => option.cloneNode(true)));
+    industry.selectedIndex = Math.max(0, visible.findIndex(option => option.value === preferred));
+  }
   const money = n => new Intl.NumberFormat('vi-VN').format(n) + ' ₫';
   const count = n => new Intl.NumberFormat('vi-VN').format(n);
   function render() {
@@ -40,16 +52,22 @@
     for (const [id,value] of Object.entries(outputs)) byId(id).textContent = value || '—';
     byId('fb-error').textContent = result ? '' : 'Vui lòng nhập số nguyên dương, tỷ lệ từ 0,01% đến 100% và ngân sách trong phạm vi tính toán.';
   }
-  industry.addEventListener('change', () => {
+  function applyPreset() {
     const option = industry.selectedOptions[0];
     if (option.value !== 'custom') {
       rate.value = option.dataset.rate;
       cost.value = option.dataset.cost;
     }
     render();
-  });
+  }
+  group.addEventListener('change', () => { selectModels(); applyPreset(); });
+  industry.addEventListener('change', applyPreset);
   [target, rate, cost].forEach(input => input.addEventListener('input', render));
   form.addEventListener('submit', event => { event.preventDefault(); render(); });
-  form.addEventListener('reset', () => requestAnimationFrame(render));
+  form.addEventListener('reset', () => requestAnimationFrame(() => {
+    selectModels('viet');
+    render();
+  }));
+  selectModels(industry.value);
   render();
 })();
