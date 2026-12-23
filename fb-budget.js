@@ -50,6 +50,10 @@
       'fb-high': result && money(result.high),
     };
     for (const [id,value] of Object.entries(outputs)) byId(id).textContent = value || '—';
+    for (const [key,val] of Object.entries({low:result?.low,base:result?.budget,high:result?.high})) {
+      byId('fb-chart-'+key+'-value').textContent = result ? money(val) : '—';
+      byId('fb-chart-'+key+'-bar').style.width = result ? (val/result.high*100)+'%' : '0%';
+    }
     byId('fb-error').textContent = result ? '' : 'Vui lòng nhập số nguyên dương, tỷ lệ từ 0,01% đến 100% và ngân sách trong phạm vi tính toán.';
   }
   function applyPreset() {
@@ -65,7 +69,9 @@
   [target, rate, cost].forEach(input => input.addEventListener('input', render));
   form.addEventListener('submit', event => { event.preventDefault(); render(); });
   form.addEventListener('reset', () => requestAnimationFrame(() => {
+    group.value = 'restaurant';
     selectModels('viet');
+    industry.dispatchEvent(new Event('change', {bubbles:true}));
     render();
   }));
   selectModels(industry.value);
