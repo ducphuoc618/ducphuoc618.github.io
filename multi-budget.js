@@ -93,6 +93,7 @@ const buttons=[...document.querySelectorAll('.multi-tabs button[data-tool]')];
 function activate(id){
  if(!buttons.some(b=>b.dataset.tool===id))id='fb';
  buttons.forEach(b=>{const on=b.dataset.tool===id;b.setAttribute('aria-pressed',String(on));$('panel-'+b.dataset.tool).hidden=!on;});
+ $('industry-settings').hidden=['mix','profit'].includes(id);
 }
 buttons.forEach(b=>b.addEventListener('click',()=>activate(b.dataset.tool)));
 })();
