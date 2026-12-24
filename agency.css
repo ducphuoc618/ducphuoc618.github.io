@@ -125,7 +125,7 @@ input:focus{outline-color:var(--red);outline-offset:0}
 .partners{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#e6e6e9;overflow:hidden;box-shadow:0 0 0 1px #e6e6e9;border-radius:1rem}
 .partners:has([hidden]){display:flex;flex-wrap:wrap}
 .partners a{display:flex;justify-content:center;align-items:center;flex-direction:column;background:white;min-height:8.4rem;text-align:center;gap:.65rem;transition:background .2s;flex:1;min-width:10rem;padding:.7rem}
-.partners a:hover{background:#fff3f4}
+.partners a[href]:hover{background:#fff3f4}
 .partners a strong{font-size:clamp(1.15rem,1.48vw,1.4rem);line-height:1.25;letter-spacing:-.045em}
 .partners a span{font-size:.9rem;color:var(--muted)}
 .partners .coshe strong{letter-spacing:.2em}
