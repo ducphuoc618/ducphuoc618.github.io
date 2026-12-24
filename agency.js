@@ -32,7 +32,7 @@ document.addEventListener('keydown',e=>{
 $('header').addEventListener('focusout',e=>{
   if(e.relatedTarget && !$('header').contains(e.relatedTarget)){ setMenu(false); hideDrops() }
 })
-const sections = [['home','#trang-chu'],['service','#dich-vu'],['solution','#giai-phap'],['clients','#khach-hang'],['resources','.budget-link'],['about','#ve-phuoc'],['contact','#lien-he']].map(([name,id])=>[name,$(id)]).filter(([,el])=>el)
+const sections = [['home','#trang-chu'],['service','#dich-vu'],['clients','#khach-hang'],['resources','.budget-link'],['about','#ve-phuoc'],['contact','#lien-he']].map(([name,id])=>[name,$(id)]).filter(([,el])=>el)
 function active(){
   const offset = $('header').offsetHeight + 95
   const end=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-6
