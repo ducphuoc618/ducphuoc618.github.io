@@ -92,7 +92,7 @@ function renderMix(){
 }
 function renderProfit(){
  const revenue=val('profit-revenue'),budget=val('profit-budget'),r=profitability(revenue,val('profit-aov'),val('profit-margin'),budget,val('profit-rate'));
- const data={net:r&&money(r.net),orders:r&&fmt(r.orders),traffic:r&&fmt(r.traffic),cpa:r&&money(r.cpa),roas:r&&multiple(r.roas),breakroas:r&&multiple(r.breakroas),break:r&&money(r.breakeven)};
+ const data={net:r&&money(r.net),orders:r&&fmt(r.orders),traffic:r&&fmt(r.traffic),maxcost:r&&money(budget/r.traffic),cpa:r&&money(r.cpa),roas:r&&multiple(r.roas),breakroas:r&&multiple(r.breakroas),break:r&&money(r.breakeven)};
  Object.entries(data).forEach(([k,v])=>put('profit-'+k,v??'—'));
  const max=r?Math.max(revenue,r.gross,budget,Math.abs(r.net)):NaN;
  for(const [k,v] of Object.entries({rev:revenue,gross:r?.gross,cost:budget,netchart:r?.net}))bar('profit-'+k,r?v:NaN,max);
