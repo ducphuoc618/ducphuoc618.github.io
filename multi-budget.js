@@ -44,11 +44,17 @@ function bar(id,n,max,label=money(n)){
   $(id+'-bar').style.width=Number.isFinite(n)&&max>0?Math.min(100,Math.abs(n)/max*100)+'%':'0%';
   $(id+'-bar').style.opacity=n<0?'.75':'1';
 }
+// Chi phí và tỷ lệ là giả định nên chỉ hiện khoảng (cùng độ rộng với tab Facebook)
+const SPREAD=1.6;
+const nice=n=>{if(n<10)return Math.round(n);const step=10**(Math.floor(Math.log10(n))-1);return Math.round(n/step)*step};
+const short=n=>{const f=v=>new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1}).format(v);return n>=1e6?f(n/1e6)+'tr':n>=1000?f(n/1000)+'k':f(n)};
+const range=(n,show=fmt)=>{const low=n/SPREAD,high=n*SPREAD;if(high<1)return 'dưới 1';if(low<1)return 'dưới '+show(Math.max(1,nice(high)));return show(nice(low))+'–'+show(nice(high))};
+const cash=n=>range(n,short)+' ₫';
 function scenario(id,base){
-  const max=Number.isFinite(base)?base*1.2:NaN;
-  bar(id+'-chart-low',base*.8,max);
-  bar(id+'-chart-base',base,max);
-  bar(id+'-chart-high',base*1.2,max);
+  const max=base*SPREAD;
+  bar(id+'-chart-low',base/SPREAD,max,Number.isFinite(base)?short(nice(base/SPREAD))+' ₫':'—');
+  bar(id+'-chart-base',base,max,Number.isFinite(base)?short(nice(base))+' ₫':'—');
+  bar(id+'-chart-high',base*SPREAD,max,Number.isFinite(base)?short(nice(base*SPREAD))+' ₫':'—');
 }
 function renderChannel(id){
   const objective=$(id+'-objective').value, mode=$(id+'-mode').value;
@@ -62,7 +68,13 @@ function renderChannel(id){
   put(id+'-traffic-label',views?'Lượt xem dự kiến':'Lượt nhấp dự kiến');
   put(id+'-result-label','Kết quả dự kiến: '+unit);
   const r=conversion(mode,val(id+'-'+(mode==='target'?'target':'spend')),val(id+'-cost'),direct?100:val(id+'-rate'));
-  for(const [key,value] of Object.entries({monthly:r&&money(r.budget),daily:r&&money(r.daily),traffic:r&&fmt(r.traffic),result:r&&fmt(r.results),cpa:r&&money(r.cpa)}))put(id+'-'+key,value??'—');
+  // Tính lại không làm tròn xuống để khoảng không bị lệch khi ngân sách nhỏ
+  const cost=val(id+'-cost'), ratio=(direct?100:val(id+'-rate'))/100, fixed=mode==='budget';
+  const traffic=r&&(fixed?r.budget/cost:r.traffic), results=r&&(fixed?traffic*ratio:r.results);
+  for(const [key,value] of Object.entries({monthly:r&&(fixed?money(r.budget):cash(r.budget)),daily:r&&(fixed?money(r.budget/30):cash(r.budget/30)),
+    traffic:r&&(fixed||!direct?range(traffic):fmt(traffic)),result:r&&(fixed?range(results):fmt(results)),cpa:r&&cash(cost/ratio)}))put(id+'-'+key,value??'—');
+  // Ngân sách người dùng tự nhập thì không có kịch bản ngân sách
+  $(id+'-chart-base-bar').closest('.multi-chart').hidden=fixed;
   scenario(id,r?r.budget:NaN);
   put(id+'-error',r?'':'Kiểm tra số liệu hợp lệ trong phạm vi của ô nhập.');
 }
