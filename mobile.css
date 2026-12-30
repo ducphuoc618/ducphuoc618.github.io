@@ -59,3 +59,11 @@
   .pf-library-list article>p:last-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 }
 @media print{.quick{display:none}}
+
+/* Vùng chạm tối thiểu 44px cho liên kết đứng riêng trên điện thoại */
+@media(max-width:740px){
+  a.brand{min-height:44px}
+  a.textlink,footer .columns a:not(.brand){display:inline-flex;align-items:center;min-height:44px}
+  footer .columns>div>a:not(.brand){display:flex}
+  .service-grid article a.textlink{position:static}
+}

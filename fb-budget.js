@@ -56,9 +56,23 @@
   const closeRate = {'đơn hàng':100, 'lượt đặt bàn':80, 'lượt đặt chỗ':80, 'lượt đặt phòng':80,
     'lịch hẹn':60, 'lịch tư vấn':30, 'khách tiềm năng đạt tiêu chí':10, 'kết quả':100};
   const BUDGETS = [2000000, 5000000, 10000000, 20000000];
+  // Số giả định chưa kiểm chứng nên chỉ hiện khoảng, không hiện một con số
+  const SPREAD = 1.6;
+  const nice = n => {
+    if (n < 10) return Math.round(n);
+    const step = 10 ** (Math.floor(Math.log10(n)) - 1);
+    return Math.round(n / step) * step;
+  };
+  const short = n => n >= 1e6 ? count1(n / 1e6) + 'tr' : n >= 1000 ? count1(n / 1000) + 'k' : String(n);
+  const count1 = n => new Intl.NumberFormat('vi-VN', {maximumFractionDigits:1}).format(n);
+  const range = (n, show = count) => {
+    const low = n / SPREAD, high = n * SPREAD;
+    if (high < 1) return 'dưới 1';
+    if (low < 1) return 'dưới ' + show(Math.max(1, nice(high)));
+    return show(nice(low)) + '–' + show(nice(high));
+  };
   const count = n => new Intl.NumberFormat('vi-VN', {maximumFractionDigits:0}).format(n);
   const money = n => count(n) + ' ₫';
-  const few = n => n < 1 ? 'dưới 1' : count(n);
   const val = id => $(id).validity.valid ? $(id).valueAsNumber : NaN;
   const isBrand = () => form.querySelector('input[name="fb-goal"]:checked').value === 'brand';
   const unit = () => industry.selectedOptions[0].dataset.unit;
@@ -91,30 +105,32 @@
     $('fb-selected-industry').textContent = name;
 
     const r = calc(basis.value, val(target ? 'fb-target' : 'fb-budget'));
-    $('fb-monthly').textContent = r ? money(r.budget) : '—';
-    $('fb-daily').textContent = r ? money(r.budget / 30) : '—';
+    $('fb-monthly').textContent = !r ? '—' : target ? range(r.budget, short) + ' ₫' : money(r.budget);
+    $('fb-daily').textContent = !r ? '—' : target ? range(r.budget / 30, short) + ' ₫' : money(Math.round(r.budget / 30));
     $('fb-error').textContent = r ? '' : 'Kiểm tra lại số trong các ô nhập.';
+    const per = (total, n) => n >= 1 ? range(total / n, short) + ' ₫' : '—';
     const rows = !r ? [] : [
-      ['Lượt hiển thị', count(r.impressions)],
-      ['Người tiếp cận', count(r.reach)],
-      ...(branding ? [['Lượt tương tác', count(r.engagements)],
-        ['Chi phí tiếp cận 1.000 người', r.reach ? money(r.budget * 1000 / r.reach) : '—']]
-      : [['Tin nhắn', count(r.messages)],
-        ...(direct ? [] : [[u[0].toUpperCase() + u.slice(1), few(r.leads)]]),
-        ['Đơn / dịch vụ chốt', few(r.orders)],
-        ['Chi phí mỗi đơn chốt', r.orders ? money(r.budget / r.orders) : '—']])
+      ['Lượt hiển thị', range(r.impressions)],
+      ['Người tiếp cận', range(r.reach)],
+      ...(branding ? [['Lượt tương tác', range(r.engagements)],
+        ['Chi phí tiếp cận 1.000 người', per(r.budget * 1000, r.reach)]]
+      : [['Tin nhắn', range(r.messages)],
+        ...(direct ? [] : [[u[0].toUpperCase() + u.slice(1), range(r.leads)]]),
+        ['Đơn / dịch vụ chốt', range(r.orders)],
+        ['Chi phí mỗi đơn chốt', per(r.budget, r.orders)]])
     ];
     $('fb-funnel').replaceChildren(...rows.map(([label, value]) => {
       const box = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
       dt.textContent = label; dd.textContent = value; box.append(dt, dd); return box;
     }));
 
-    $('fb-example-text').textContent = !r ? '—' : 'Ngành ' + name + ': ngân sách ' + money(r.budget) + ' trong 30 ngày, ước tính khoảng ' +
-      count(r.impressions) + ' lượt hiển thị, tiếp cận khoảng ' + count(r.reach) + ' người, ' +
-      (branding ? 'khoảng ' + count(r.engagements) + ' lượt tương tác. Quảng cáo này để nhiều người biết đến, không tính số đơn.'
-        : 'nhận khoảng ' + count(r.messages) + ' tin nhắn, ' + (direct ? '' : few(r.leads) + ' ' + u + ', ') +
-          (r.orders ? 'chốt khoảng ' + count(r.orders) : 'chốt chưa được') + ' đơn/dịch vụ' + (r.orders ? '.' : ' trọn vẹn, nên tăng ngân sách.')) +
-      ' Số ước tính, chưa gồm thuế, không phải cam kết.';
+    $('fb-example-text').textContent = !r ? '—' : 'Ngành ' + name + ': ngân sách ' +
+      (target ? 'khoảng ' + range(r.budget, short) + ' ₫' : money(r.budget)) + ' trong 30 ngày, ước tính ' +
+      range(r.impressions) + ' lượt hiển thị, tiếp cận ' + range(r.reach) + ' người, ' +
+      (branding ? range(r.engagements) + ' lượt tương tác. Quảng cáo này để nhiều người biết đến, không tính số đơn.'
+        : range(r.messages) + ' tin nhắn, ' + (direct ? '' : range(r.leads) + ' ' + u + ', ') +
+          'chốt ' + range(r.orders) + ' đơn/dịch vụ.') +
+      ' Đây là khoảng ước tính chưa gồm thuế, không phải cam kết. Số thật chỉ biết sau 3–5 ngày chạy thử.';
     $('fb-copy').textContent = 'Sao chép';
     $('fb-copy').disabled = !r;
 
@@ -122,8 +138,8 @@
       ...(branding ? ['Tương tác'] : ['Tin nhắn', 'Chốt'])]));
     $('fb-table-body').replaceChildren(...BUDGETS.map(budget => {
       const t = calc('budget', budget);
-      return row('td', [count(budget / 1000000) + ' triệu', ...(t ? [count(t.impressions), count(t.reach),
-        ...(branding ? [count(t.engagements)] : [count(t.messages), few(t.orders)])]
+      return row('td', [count(budget / 1000000) + ' triệu', ...(t ? [range(t.impressions, short), range(t.reach, short),
+        ...(branding ? [range(t.engagements, short)] : [range(t.messages, short), range(t.orders, short)])]
         : branding ? ['—','—','—'] : ['—','—','—','—'])]);
     }));
   }
