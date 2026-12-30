@@ -74,3 +74,23 @@
 .pf-table th,.pf-table td{border:1px solid #e1e2e5;padding:9px 11px;text-align:left;vertical-align:top;min-width:7rem}
 .pf-table th{background:#f5f5f7}
 @media(max-width:650px){.pf-table table{font-size:.86rem}.pf-table th,.pf-table td{padding:7px 8px;min-width:6rem}}
+
+/* Nhịp dòng và khoảng cách thống nhất toàn site */
+html body main h1{line-height:1.22}
+html body main h2{line-height:1.28}
+html body main h3,html body main h2 a,html body main h3 a{line-height:1.38}
+html body main p,html body main li,html body main dd,html body main dt{line-height:1.65}
+html body main .service-grid ul,html body main .pf-story-copy ul{line-height:1.65}
+html body main .service-grid li{margin-block:.3rem}
+html body main :is(.agency-section,.profile,.pf-home-insights){padding-block:5rem}
+html body .textlink,html body a.textlink{border-bottom:0;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.4em}
+html body footer .columns a:not(.brand),html body footer .columns p{line-height:1.4;margin-block:.45rem}
+@media(max-width:740px){
+  html body main :is(.agency-section,.profile,.pf-home-insights){padding-block:3rem}
+  html body main .service-grid li{margin-block:.1rem}
+  html body footer .columns a:not(.brand){min-height:44px;margin:0;align-items:center}
+  html body footer .columns p{margin:0 0 .4rem}
+  html body footer .columns>div{align-content:start}
+}
+
+html body main .pf-byline{margin-top:.9rem}
