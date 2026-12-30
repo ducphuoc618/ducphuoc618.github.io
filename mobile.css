@@ -67,3 +67,10 @@
   footer .columns>div>a:not(.brand){display:flex}
   .service-grid article a.textlink{position:static}
 }
+
+/* Bảng trong bài viết */
+.pf-table{overflow-x:auto;margin:0 0 1.5rem}
+.pf-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+.pf-table th,.pf-table td{border:1px solid #e1e2e5;padding:9px 11px;text-align:left;vertical-align:top;min-width:7rem}
+.pf-table th{background:#f5f5f7}
+@media(max-width:650px){.pf-table table{font-size:.86rem}.pf-table th,.pf-table td{padding:7px 8px;min-width:6rem}}
