@@ -1,0 +1,14 @@
+(()=>{const R=document.querySelector('.cl-tool'),$=s=>R.querySelector(s),A=s=>[...R.querySelectorAll(s)];
+const nod=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+let g='all',fav=new Set;try{fav=new Set(JSON.parse(localStorage.getItem('cau-lenh-luu')||'[]'))}catch{}
+const text=(c,fill)=>[...c.querySelector('p').childNodes].map(n=>n.nodeType===3?n.data:(fill&&n.value.trim())||'['+n.placeholder+']').join('');
+const cards=A('.cl-card').map(c=>({c,n:+c.dataset.n,g:c.closest('.cl-group').dataset.g,s:nod(c.querySelector('h3').textContent+' '+text(c)+' '+c.closest('.cl-group').querySelector('h2').textContent)}));
+const mark=()=>{cards.forEach(({c,n})=>{const b=c.querySelector('.cl-save'),y=fav.has(n);b.setAttribute('aria-pressed',y);b.textContent=y?'Đã lưu':'Lưu'});$('[data-g=fav]').textContent='Đã lưu'+(fav.size?' ('+fav.size+')':'')};
+const show=()=>{const q=nod($('#cl-q').value.trim());let t=0;cards.forEach(x=>{const y=(g==='all'||(g==='fav'?fav.has(x.n):x.g===g))&&(!q||x.s.includes(q));x.c.hidden=!y;t+=y});A('.cl-group').forEach(s=>s.hidden=!s.querySelector('.cl-card:not([hidden])'));const e=$('.cl-empty');e.hidden=t>0;e.textContent=g==='fav'&&!q?'Chưa lưu câu nào. Bấm Lưu ở câu bạn hay dùng.':'Không có câu nào khớp. Thử từ ngắn hơn hoặc chọn Tất cả.'};
+const copy=async s=>{try{await navigator.clipboard.writeText(s);return true}catch{const t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;top:0;opacity:0';document.body.append(t);t.select();let y=false;try{y=document.execCommand('copy')}catch{}t.remove();return y}};
+$('#cl-q').addEventListener('input',show);
+$('.cl-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;A('.cl-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));show()});
+$('.cl-list').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.cl-card'),n=+c.dataset.n;
+if(b.matches('.cl-save')){fav.has(n)?fav.delete(n):fav.add(n);try{localStorage.setItem('cau-lenh-luu',JSON.stringify([...fav]))}catch{}mark();if(g==='fav')show();return}
+const y=await copy(text(c,true));b.textContent=y?'Đã chép':'Không chép được';b.classList.toggle('ok',y);setTimeout(()=>{b.textContent='Chép câu lệnh';b.classList.remove('ok')},1800)});
+mark();show()})();
