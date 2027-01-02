@@ -95,36 +95,3 @@ html body footer .columns a:not(.brand),html body footer .columns p{line-height:
 
 html body main .pf-byline{margin-top:.9rem}
 
-/* === Khoảng cách 2027: một bộ quy tắc cho mọi trang === */
-html body main h1{letter-spacing:-.03em!important;line-height:1.22!important}
-html body :is(main,footer) h2{line-height:1.3!important}
-html body main h3{line-height:1.38!important}
-html body :is(main,footer,dialog) :is(h2,h3),html body main :is(h2,h3) a{letter-spacing:-.018em!important}
-html body main #nang-luc .cap-grid h3{letter-spacing:-.03em!important}
-html body main :is(p,li,dd,dt){line-height:1.65}
-html body main :is(.tag,.pf-kicker){margin-bottom:0}
-html body main .tag+:is(h1,h2),html body main .pf-kicker+:is(h1,h2){margin-top:.9rem}
-html body main :is(.about-story p,.about-story blockquote){line-height:1.65}
-/* hai khối cùng nền đứng cạnh nhau: không cộng đôi khoảng trống */
-html body main .agency-section.tint+.agency-section.tint,html body main .tint+.tint>.agency-section{padding-top:0}
-html body main .profile+.pf-home-insights{padding-top:0}
-html body main .about-intro{padding-block:2.5rem 1rem}
-html body main .about-story{padding-top:1rem}
-/* bài viết */
-html body main.pf-editorial .crumbs{padding-bottom:1.25rem}
-html body main .pf-story-copy>h2{margin:2.5rem 0 .8rem}
-html body main .pf-story-copy>p{margin:0 0 1.1rem}
-html body main .pf-story-copy>p:first-child{margin-top:1.25rem}
-@media(max-width:740px){
-  html body main .tag+:is(h1,h2),html body main .pf-kicker+:is(h1,h2){margin-top:.65rem}
-  html body main :is(.crumbs,.about-crumb){padding-top:.75rem;row-gap:0;line-height:1.4}
-  html body main .crumbs a{min-height:36px}
-  html body main .about-intro{padding-block:1.25rem .5rem}
-  html body main .pf-story-copy>h2{margin:2rem 0 .6rem}
-  html body main .related>div{gap:.25rem}
-  html body .columns{gap:1.5rem 1rem;padding-block:2.25rem 1.5rem}
-  html body footer .columns h3{margin-bottom:.35rem}
-  html body footer .columns>div:not(:first-child) a:not(.brand){min-height:48px;line-height:1.35}
-  html body footer .end{padding-block:.75rem;padding-right:0;justify-content:space-between}
-  html body footer .end span{margin:0}
-}

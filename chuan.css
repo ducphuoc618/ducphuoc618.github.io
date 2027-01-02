@@ -1,0 +1,77 @@
+/* Chuẩn chữ và khoảng cách cho cả web. Nạp sau cùng. Muốn đổi cỡ chữ hay độ giãn thì sửa các số ở đây. */
+:root{--h1:3.25rem;--h2:2.25rem;--h3:1.25rem;--than:1.0625rem;--the:1rem;--nho:.9375rem;--dong:1.62;--khoi:5rem;--le:1.5rem}
+@media(max-width:740px){:root{--h1:2rem;--h2:1.625rem;--h3:1.125rem;--than:1rem;--the:.9688rem;--nho:.9063rem;--dong:1.6;--khoi:3rem;--le:1.25rem}}
+html body main h1{font-size:var(--h1)!important;line-height:1.2!important;letter-spacing:-.03em!important}
+html body main h2{font-size:var(--h2)!important;line-height:1.28!important;letter-spacing:-.025em!important}
+html body main h3{font-size:var(--h3)!important;line-height:1.4!important;letter-spacing:-.015em!important;text-wrap:wrap}
+html body main :is(h2,h3) a{letter-spacing:inherit!important;line-height:inherit!important}
+html body main:not(.fb-tool):not(.cl-tool) :is(p,li,dd,dt,blockquote){line-height:var(--dong)}
+html body main:not(.fb-tool) :is(p,li):not(.tag):not(.pf-kicker):not(.signature-name){font-size:var(--than);letter-spacing:0;text-wrap:wrap}
+html body main .lead{font-size:var(--than)!important;line-height:1.65!important;letter-spacing:0;text-wrap:wrap;margin-top:1rem}
+html body main :is(.tag,.pf-kicker,.signature-name){font-size:.8438rem!important;line-height:1.5!important;letter-spacing:.09em;margin-block:0}
+html body main :is(.tag,.pf-kicker,.signature-name)+:is(h1,h2){margin-top:.75rem}
+html body main :is(h1,h2)+p:not(.lead){margin-top:1rem}
+/* chữ trong thẻ */
+html body main :is(.service-grid,.cap-grid,.pf-library-list,.pf-insights-track,.hs-steps,.hs-sv,.hs-mods) :is(p,li,.hs-out):not(.pf-kicker){font-size:var(--the)!important}
+html body main .hs-note,html body main .cl-note{font-size:var(--nho)!important}
+html body main small{font-size:var(--nho)}
+html body main .highlights small{font-size:.51em}
+/* tiêu đề nhỏ: danh sách bài, thẻ */
+html body main .pf-library-list h2{font-size:1.25rem!important;line-height:1.4!important;letter-spacing:-.015em!important;text-wrap:wrap}
+html body main.pf-editorial .pf-story-copy h2{font-size:1.625rem!important;line-height:1.35!important;margin:2.5rem 0 .75rem!important}
+html body main.pf-editorial .pf-story-copy>p{margin:0 0 1.1rem}
+html body main :is(.deliver,.evidence,.related) h2,html body .invitation h2,html body .budget-link h2{font-size:1.75rem!important}
+html body .invitation :is(h2,p),html body .budget-link p{line-height:1.5}
+html body main .agency-section.tint+.agency-section.tint,html body main .tint+.tint>.agency-section,html body main .profile+.pf-home-insights{padding-top:0}
+html body main :is(.agency-section,.profile,.pf-home-insights){padding-bottom:var(--khoi)}
+html body main .hs-sec{padding-block:var(--khoi)}html body main .hs-res{padding-top:0}
+/* thẻ: tiêu đề bắt đầu cùng một hàng */
+html body main :is(.service-grid,.cap-grid) h3{align-self:start}
+html body main :is(.service-grid,.cap-grid) h3+p{margin-top:.5rem}
+html body main .service-grid li{margin-block:.25rem}
+html body main :is(.crumbs,.about-crumb){font-size:var(--nho);line-height:1.5}
+html body main :is(.crumbs,.about-crumb) :is(a,span){font-size:inherit}
+html body main .about-intro{padding-block:2rem 1rem}html body main .about-story{padding-top:1rem}
+html body main .about-story :is(p,blockquote){font-size:var(--than);line-height:var(--dong)}
+html body main .profile .actions{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+html body main .profile .actions .btn{margin-right:calc(100% - 22rem)}
+html body .textlink,html body a.textlink{font-size:1rem;line-height:1.5}
+@media(min-width:741px){.pf-insights-help{display:none}#hero-0 .hero-secondary-actions .btn,#hero-0 .hero-journey{min-height:3rem}}
+/* chân trang */
+html body footer .columns h3{font-size:1.0625rem;line-height:1.4;letter-spacing:-.01em;margin:0 0 .6rem}
+html body footer .columns :is(p,a:not(.brand)){font-size:var(--nho);line-height:1.45;margin:0;text-wrap:wrap}
+html body footer .columns p{padding-block:.75rem .3rem}
+html body footer .columns>div>a:not(.brand){display:flex;align-items:center;gap:.6rem;min-height:0;padding-block:.35rem}
+html body footer .end{font-size:var(--nho)}
+@media(max-width:740px){
+ html body .wrap,html body main.cl-tool .wrap,html body main.fb-tool .wrap{width:calc(100% - 2*var(--le));max-width:none}
+ html body main.pf-editorial .pf-story-copy h2{font-size:1.3125rem!important;margin:2rem 0 .6rem!important}
+ html body main .pf-library-list h2{font-size:1.125rem!important}
+ html body main :is(.deliver,.evidence,.related) h2,html body .invitation h2,html body .budget-link h2{font-size:1.5rem!important}
+ html body main :is(.crumbs,.about-crumb){padding-top:.6rem;row-gap:0}html body main .crumbs a{min-height:36px}
+ html body main .about-intro{padding-block:1rem .5rem}
+ html body main .profile .actions .btn{margin-right:0}
+ html body main .related>div{gap:.5rem}
+ html body footer .columns{gap:1.75rem 1rem;padding-block:2.5rem 1.5rem}
+ html body footer .columns>div>a:not(.brand){padding-block:.55rem}
+ html body footer .end{padding-block:.5rem;padding-right:0;justify-content:space-between}html body footer .end span{margin:0}
+}
+/* tinh chỉnh */
+html body main h3,html body main .pf-library-list h2{text-wrap:pretty!important}
+html body main.pf-editorial .crumbs{padding-bottom:1.25rem}
+html body main :is(.service-grid,.cap-grid) h3{align-self:start!important}
+html body main .pf-insights-head h2+p{margin-top:1rem!important}
+html body .invitation h2,html body .budget-link h2{letter-spacing:-.02em!important;line-height:1.3!important}
+html body main .page-head{padding-top:1.5rem}
+html body main .pf-more{margin-bottom:0}
+html body main.pf-editorial :is(aside,.pf-next,.pf-cta) h2:first-child{margin-top:0!important}
+@media(max-width:740px){
+ html body main .service-grid li{margin-block:0!important}
+ html body main .service-grid ul{gap:.25rem 1rem}
+ html body main .page-head{padding-top:1rem}
+ html body main .service-grid h3+p{margin-top:0}
+ html body main article.pf-story{margin-inline:var(--le)}
+ html body main.pf-editorial .crumbs{padding-bottom:.35rem}
+ html body main .fb-table table{font-size:12px;width:100%;min-width:0}html body main .fb-table :is(th,td){white-space:normal}html body main .fb-table :is(th,td){padding:7px 2px;letter-spacing:-.02em}
+}
+@media(max-width:1000px){html body main .fb-table table{font-size:12px;width:100%;min-width:0}html body main .fb-table :is(th,td){white-space:normal;padding:7px 2px}}
